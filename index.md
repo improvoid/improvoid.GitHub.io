@@ -7,7 +7,7 @@ The current release is **version 2.00**. The DSP is still written in Faust and e
 ## What's new in 2.0
 
 - **Custom JUCE editor** — a rotatable 2.5D delay cloud, a docked inspector, and an 8 × 8 matrix grid for precise editing.
-- **100 factory presets** — 25 each in **Delay**, **Chorus**, **Rhythmic**, and **SpecialFX**. Every catalog preset is strict true-stereo.
+- **125 factory presets** — 25 each in **Delay**, **Chorus**, **Rhythmic**, **SpecialFX**, and **All Eight**. Every catalog preset is strict true-stereo, and All Eight patches use all six delays in an audible path.
 - **Category-aware preset manager** — category filter, grouped preset list, XML user presets stored under `%APPDATA%\EchoMatrix\Presets\<Category>`, embedded factory presets, and backward-compatible loading of older presets.
 - **Rhythmic presets sync to host tempo** — per-delay note divisions from 1/32 to 1 bar, including dotted and triplet values.
 - **Patch tools** — structural templates, constrained random patch generation with section locks and reproducible seeds, delay copy/paste/duplicate/add-tap, matrix row/column tools, and undo.
@@ -41,7 +41,7 @@ EchoMatrix\Builds\VisualStudio2019\x64\Release\VST3\echomatrix.vst3
 EchoMatrix\Builds\VisualStudio2019\x64\Release\Standalone Plugin\echomatrix.exe
 ```
 
-> **Downloads:** the installer and binary links in the original 2021 section below are the original packages. They do not contain the 2.0 editor or the 100-preset catalog. Build from source for the current version until a refreshed installer is published.
+> **Downloads:** the installer and binary links in the original 2021 section below are the original packages. They do not contain the 2.0 editor or the 125-preset catalog. Build from source for the current version until a refreshed installer is published.
 
 ---
 
