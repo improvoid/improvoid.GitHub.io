@@ -4,6 +4,12 @@ EchoMatrix is a stereo delay and feedback-network effect inspired by the Yamaha 
 
 The current release is **version 2.00**. The DSP is still written in Faust and exported to JUCE, but the plugin now has a custom editor and a complete preset system.
 
+## Download
+
+- [**EchoMatrix 2.0 Windows installer (64-bit VST3)**](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/EchoMatrixSetup.exe) — rebuilt 2026-12-04. The installer copies the complete `echomatrix.vst3` bundle to `%CommonProgramFiles%\VST3\ImprovOid`.
+- Windows SmartScreen may warn because the installer is unsigned: choose **More info → Run anyway**.
+- There is no macOS 2.0 package yet; the macOS downloads in the 2021 section below are the original 2021 builds.
+
 ## What's new in 2.0
 
 - **Custom JUCE editor** — a rotatable 2.5D delay cloud, a docked inspector, and an 8 × 8 matrix grid for precise editing.
@@ -41,13 +47,13 @@ EchoMatrix\Builds\VisualStudio2019\x64\Release\VST3\echomatrix.vst3
 EchoMatrix\Builds\VisualStudio2019\x64\Release\Standalone Plugin\echomatrix.exe
 ```
 
-> **Downloads:** the installer and binary links in the original 2021 section below are the original packages. They do not contain the 2.0 editor or the 125-preset catalog. Build from source for the current version until a refreshed installer is published.
+> **Downloads:** the Windows installer link is the current 2.0 package, rebuilt on 2026-12-04. The 2021 section below is retained for context; its macOS packages have not been rebuilt for 2.0.
 
 ---
 
 # Original EchoMatrix information (2021)
 
-> The following material documents the original 2021 release and is retained for reference.
+> The following material documents the original 2021 release and is retained for reference. The Windows download links point to the current 2.0 installer; the macOS packages are still the 2021 builds.
 
 ## Welcome to the ImprovOid GitHub
 
@@ -57,40 +63,36 @@ This repository currently contains some Audio Applications that are Open Source.
 
 This project will be submitted to the KVR Developer Challenge 2021 contest to highlight the power of the Faust DSP development environment and the JUCE framework to create a non-trivial effect VST3 using a managable amount of Faust DSP code.
 
-The download links are disabled until the contest begins ...
-
 [Github source is here](https://github.com/improvoid/EchoMatrix)
 You'll want to look at EchoMatrix.dsp. It is the Complete source code, the C++ is generated from it!
 
-[Download the installer from GitHub](https://github.com/improvoid/EchoMatrix/blob/main/EchoMatrix/Install/EchoMatrixSetup.exe)
+[Download the EchoMatrix 2.0 Windows installer from GitHub](https://github.com/improvoid/EchoMatrix/blob/main/EchoMatrix/Install/EchoMatrixSetup.exe)
 
-<a id="raw-url" href="https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/EchoMatrixSetup.exe">Maybe Quicker Installer Download</a>
+<a id="raw-url" href="https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/EchoMatrixSetup.exe">Direct installer download</a>
 
-When you run the installer, you will probably need to select "More" and "Run Anyway" as this is not recognized as an "official" installer.
+When you run the installer, Windows SmartScreen may warn because it is unsigned. Select "More info" and "Run anyway" to continue.
 
-You can also just download the Windows version of echomatrix.vst3 and put it where you want.
-
-[Echomatrix VST3](github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/Win10/echomatrix.vst3)
+The installer always contains the current VST3 bundle, so a separate VST3 download is no longer needed.
 
 I have also discovered that a number of Win 10 PCs may need to install the VC redistributable to get the VST3 to work. I did update the installer, but if it does not work for you, here are a couple of links to get the VC redistributable.
 
-[Microsoft Support Page](support.microsoft.com/en-us/topic/the-latest-supported-visual-c-downloads-2647da03-1eea-4433-9aff-95f26a218cc0)
+[Microsoft Support Page](https://support.microsoft.com/en-us/topic/the-latest-supported-visual-c-downloads-2647da03-1eea-4433-9aff-95f26a218cc0)
 
-[Download Link for vc_redistx64.exe](aka.ms/vs/16/release/vc_redist.x64.exe)
+[Download Link for vc_redistx64.exe](https://aka.ms/vs/16/release/vc_redist.x64.exe)
 
-MacOS Install Pkg (I am not a MacOS expert, I tested this and it seems to work):
+macOS Install Pkg (2021 build; not yet updated for 2.0):
  * Installs VST3 to \Library\Audio\Plug-Ins\VST3.
  * Installs AU to \Library\Audio\Plug-Ins\Components.
 
-[EchoMatrixMacOS Package](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixMacOS.pkg)
+[EchoMatrixMacOS Package (2021 build)](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixMacOS.pkg)
 
 If you can't get the Pkg to work there is a Zip with the VST3 and AU that would need to manually be put in the correct directories.
 
-[EchomatrixMacOS Zip](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixMacOS.zip)
+[EchomatrixMacOS Zip (2021 build)](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixMacOS.zip)
 
 There is also a .dmg (drive image) with both of the files in it. Just copy to the correct location.
 
-[A MacOS Drive Image (dmg)](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixPkg.dmg)
+[A MacOS Drive Image (dmg, 2021 build)](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixPkg.dmg)
 
 
 ## Faust and EchoMatrix
