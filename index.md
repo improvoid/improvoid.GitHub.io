@@ -4,6 +4,8 @@ EchoMatrix is a stereo delay and feedback-network effect inspired by the Yamaha 
 
 The current release is **version 2.00**. The DSP is still written in Faust and exported to JUCE, but the plugin now has a custom editor and a complete preset system.
 
+**New to EchoMatrix?** The [user tutorial](https://github.com/improvoid/EchoMatrix/blob/main/docs/tutorial.md) walks through installation, the interface, the matrix, your first patch, modulation, tempo sync, presets, morphing, templates, and recipes.
+
 ## Download
 
 - [**EchoMatrix 2.0 Windows installer (64-bit VST3)**](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/EchoMatrixSetup.exe) — rebuilt 2026-12-08 with the preset morph and Save dialog. The installer copies the complete `echomatrix.vst3` bundle to `%CommonProgramFiles%\VST3\ImprovOid`.
@@ -41,6 +43,7 @@ To uninstall, use **Settings → Apps → Installed apps** in Windows.
 ## Source and documentation
 
 - [EchoMatrix source on GitHub](https://github.com/improvoid/EchoMatrix)
+- [User tutorial: install, interface, matrix, presets, morph, recipes](https://github.com/improvoid/EchoMatrix/blob/main/docs/tutorial.md)
 - [DSP source: EchoMatrix.dsp](https://github.com/improvoid/EchoMatrix/blob/main/EchoMatrix.dsp)
 - [Engineering documentation](https://github.com/improvoid/EchoMatrix/tree/main/docs)
 - [Preset catalog and schema](https://github.com/improvoid/EchoMatrix/blob/main/docs/presets.md)
