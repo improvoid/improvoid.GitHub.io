@@ -6,20 +6,34 @@ The current release is **version 2.00**. The DSP is still written in Faust and e
 
 ## Download
 
-- [**EchoMatrix 2.0 Windows installer (64-bit VST3)**](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/EchoMatrixSetup.exe) — rebuilt 2026-12-04. The installer copies the complete `echomatrix.vst3` bundle to `%CommonProgramFiles%\VST3\ImprovOid`.
+- [**EchoMatrix 2.0 Windows installer (64-bit VST3)**](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/EchoMatrixSetup.exe) — rebuilt 2026-12-07. The installer copies the complete `echomatrix.vst3` bundle to `%CommonProgramFiles%\VST3\ImprovOid`.
+- [All Windows packages and installer contents](https://github.com/improvoid/EchoMatrix/tree/main/EchoMatrix/Install)
 - Windows SmartScreen may warn because the installer is unsigned: choose **More info → Run anyway**.
 - There is no macOS 2.0 package yet; the macOS downloads in the 2021 section below are the original 2021 builds.
+
+## Install on Windows
+
+1. Download and run the installer above. Administrator approval is required because it writes to the shared VST3 folder.
+2. It installs `echomatrix.vst3` to `%CommonProgramFiles%\VST3\ImprovOid`.
+3. Rescan VST3 plugins in your host, then insert **ImprovOid → EchoMatrix**.
+4. The Init patch is a basic 250/300 ms stereo delay, and it is active even if the editor is not opened.
+
+To uninstall, use **Settings → Apps → Installed apps** in Windows.
 
 ## What's new in 2.0
 
 - **Custom JUCE editor** — a rotatable 2.5D delay cloud, a docked inspector, and an 8 × 8 matrix grid for precise editing.
+- **Effect Mix crossfade** — an equal-power dry/wet control, with Output Gain as a master gain after the crossfade.
+- **Basic stereo Init patch** — two delay lines with feedback and dry paths. The processor applies it at startup, so it is effective without opening the editor.
+- **Delay-node dragging** — drag a delay node vertically in the cloud to change its delay time.
 - **125 factory presets** — 25 each in **Delay**, **Chorus**, **Rhythmic**, **SpecialFX**, and **All Six**. Every catalog preset is strict true-stereo, and All Six patches use all six delays in an audible path.
 - **Category-aware preset manager** — category filter, grouped preset list, XML user presets stored under `%APPDATA%\EchoMatrix\Presets\<Category>`, embedded factory presets, and backward-compatible loading of older presets.
 - **Rhythmic presets sync to host tempo** — per-delay note divisions from 1/32 to 1 bar, including dotted and triplet values.
 - **Patch tools** — structural templates, constrained random patch generation with section locks and reproducible seeds, delay copy/paste/duplicate/add-tap, matrix row/column tools, and undo.
 - **Stable feedback workflow** — the factory catalog is validated for audible input → delay → output paths, bounded feedback, and genuine left/right asymmetry.
 - **Portable build** — JUCE 8, Projucer, and MSBuild are discovered by scripts, with no hard-coded drive paths.
-- **Validation** — pluginval 1.0.4 at strictness 10 reports **SUCCESS** on the current Release build.
+- **Validation** — pluginval 1.0.4 at strictness 10 reports **SUCCESS** on the current Release build and on the installed system copy.
+- **90 host parameters** — Effect Mix, Output Gain, 24 delay controls, and 64 matrix gains.
 
 ## Source and documentation
 
@@ -47,7 +61,7 @@ EchoMatrix\Builds\VisualStudio2019\x64\Release\VST3\echomatrix.vst3
 EchoMatrix\Builds\VisualStudio2019\x64\Release\Standalone Plugin\echomatrix.exe
 ```
 
-> **Downloads:** the Windows installer link is the current 2.0 package, rebuilt on 2026-12-04. The 2021 section below is retained for context; its macOS packages have not been rebuilt for 2.0.
+> **Downloads:** the Windows installer link is the current 2.0 package, rebuilt on 2026-12-07. The 2021 section below is retained for context; its macOS packages have not been rebuilt for 2.0.
 
 ---
 
