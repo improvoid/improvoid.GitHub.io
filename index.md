@@ -6,7 +6,7 @@ The current release is **version 2.00**. The DSP is still written in Faust and e
 
 ## Download
 
-- [**EchoMatrix 2.0 Windows installer (64-bit VST3)**](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/EchoMatrixSetup.exe) — rebuilt 2026-12-07. The installer copies the complete `echomatrix.vst3` bundle to `%CommonProgramFiles%\VST3\ImprovOid`.
+- [**EchoMatrix 2.0 Windows installer (64-bit VST3)**](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/EchoMatrixSetup.exe) — rebuilt 2026-12-08 with the preset morph and Save dialog. The installer copies the complete `echomatrix.vst3` bundle to `%CommonProgramFiles%\VST3\ImprovOid`.
 - [All Windows packages and installer contents](https://github.com/improvoid/EchoMatrix/tree/main/EchoMatrix/Install)
 - Windows SmartScreen may warn because the installer is unsigned: choose **More info → Run anyway**.
 - There is no macOS 2.0 package yet; the macOS downloads in the 2021 section below are the original 2021 builds.
@@ -27,7 +27,10 @@ To uninstall, use **Settings → Apps → Installed apps** in Windows.
 - **Basic stereo Init patch** — two delay lines with feedback and dry paths. The processor applies it at startup, so it is effective without opening the editor.
 - **Delay-node dragging** — drag a delay node vertically in the cloud to change its delay time.
 - **125 factory presets** — 25 each in **Delay**, **Chorus**, **Rhythmic**, **SpecialFX**, and **All Six**. Every catalog preset is strict true-stereo, and All Six patches use all six delays in an audible path.
-- **Category-aware preset manager** — category filter, grouped preset list, XML user presets stored under `%APPDATA%\EchoMatrix\Presets\<Category>`, embedded factory presets, and backward-compatible loading of older presets.
+- **Category-aware preset manager** — category filter, grouped preset list, XML user presets stored under `%APPDATA%\EchoMatrix\Presets\<Category>`, embedded factory presets, and backward-compatible loading of older presets. Factory and user presets share one name-ordered list, with user presets marked by a trailing `*`.
+- **Preset morph** — open the Morph panel in the inspector, choose Preset A and Preset B (or Init), and blend all 90 parameters with a single 0–100 % slider. The blended patch can be saved as a normal user preset.
+- **Save dialog** — Save asks for a name and category (Delay, Chorus, Rhythmic, SpecialFX, All Six) and offers Cancel, instead of writing quietly.
+- **Streamlined preset bar** — the wide preset combo is now the single name display, replacing the separate name text box.
 - **Rhythmic presets sync to host tempo** — per-delay note divisions from 1/32 to 1 bar, including dotted and triplet values.
 - **Patch tools** — structural templates, constrained random patch generation with section locks and reproducible seeds, delay copy/paste/duplicate/add-tap, matrix row/column tools, and undo.
 - **Stable feedback workflow** — the factory catalog is validated for audible input → delay → output paths, bounded feedback, and genuine left/right asymmetry.
@@ -61,7 +64,7 @@ EchoMatrix\Builds\VisualStudio2019\x64\Release\VST3\echomatrix.vst3
 EchoMatrix\Builds\VisualStudio2019\x64\Release\Standalone Plugin\echomatrix.exe
 ```
 
-> **Downloads:** the Windows installer link is the current 2.0 package, rebuilt on 2026-12-07. The 2021 section below is retained for context; its macOS packages have not been rebuilt for 2.0.
+> **Downloads:** the Windows installer link is the current 2.0 package, rebuilt on 2026-12-08. The 2021 section below is retained for context; its macOS packages have not been rebuilt for 2.0.
 
 ---
 
