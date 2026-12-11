@@ -11,7 +11,10 @@ The current release is **version 2.00**. The DSP is still written in Faust and e
 - [**EchoMatrix 2.0 Windows installer (64-bit VST3)**](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/EchoMatrixSetup.exe) — rebuilt 2026-12-08 with the preset morph and Save dialog. The installer copies the complete `echomatrix.vst3` bundle to `%CommonProgramFiles%\VST3\ImprovOid`.
 - [All Windows packages and installer contents](https://github.com/improvoid/EchoMatrix/tree/main/EchoMatrix/Install)
 - Windows SmartScreen may warn because the installer is unsigned: choose **More info → Run anyway**.
-- There is no macOS 2.0 package yet; the macOS downloads in the 2021 section below are the original 2021 builds.
+- [**EchoMatrix 2.0 macOS installer package (VST3 + AU)**](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixMacOS2.pkg) — universal build (Intel and Apple Silicon), rebuilt 2026-12-11. Installs the VST3 and AU for all users (administrator password required).
+- [EchoMatrix 2.0 macOS zip (VST3 + AU, manual install)](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixMacOS2.zip) — universal build, for copying into `~/Library/Audio/Plug-Ins` without an installer.
+- [EchoMatrix 2.0 macOS disk image (dmg)](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixMacOS2.dmg) — the same two bundles in a drive image.
+- The macOS builds are unsigned, so macOS may ask for confirmation the first time a host loads the plugin: open **System Settings → Privacy & Security** and choose **Open Anyway**, or right-click the `.pkg` and choose **Open** on first launch.
 
 ## Install on Windows
 
@@ -21,6 +24,22 @@ The current release is **version 2.00**. The DSP is still written in Faust and e
 4. The Init patch is a basic 250/300 ms stereo delay, and it is active even if the editor is not opened.
 
 To uninstall, use **Settings → Apps → Installed apps** in Windows.
+
+## Install on macOS
+
+There are two options; both are universal binaries (Intel x86_64 and Apple Silicon arm64).
+
+**Installer package (recommended).** [Download `EchoMatrixMacOS2.pkg`](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixMacOS2.pkg), open it, and follow the installer. It asks for an administrator password because it copies the plugins to the shared folders:
+
+- VST3 → `/Library/Audio/Plug-Ins/VST3/echomatrix.vst3`
+- AU → `/Library/Audio/Plug-Ins/Components/echomatrix.component`
+
+**Manual install.** [Download `EchoMatrixMacOS2.zip`](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixMacOS2.zip) and copy the two bundles to your user folders (no administrator rights needed):
+
+- `echomatrix.vst3` → `~/Library/Audio/Plug-Ins/VST3/`
+- `echomatrix.component` → `~/Library/Audio/Plug-Ins/Components/`
+
+Then rescan plugins in your host and insert **ImprovOid → EchoMatrix**. The plugin is unsigned, so if macOS refuses the first load, allow it under **System Settings → Privacy & Security → Open Anyway**. To uninstall, delete the two bundles.
 
 ## What's new in 2.0
 
@@ -37,7 +56,7 @@ To uninstall, use **Settings → Apps → Installed apps** in Windows.
 - **Patch tools** — structural templates, constrained random patch generation with section locks and reproducible seeds, delay copy/paste/duplicate/add-tap, matrix row/column tools, and undo.
 - **Stable feedback workflow** — the factory catalog is validated for audible input → delay → output paths, bounded feedback, and genuine left/right asymmetry.
 - **Portable build** — JUCE 8, Projucer, and MSBuild are discovered by scripts, with no hard-coded drive paths.
-- **Validation** — pluginval 1.0.4 at strictness 10 reports **SUCCESS** on the current Release build and on the installed system copy.
+- **Validation** — pluginval 1.0.4 at strictness 10 reports **SUCCESS** on the current Release builds (Windows and macOS), and Apple `auval` passes the macOS AU.
 - **90 host parameters** — Effect Mix, Output Gain, 24 delay controls, and 64 matrix gains.
 
 ## Source and documentation
@@ -51,7 +70,7 @@ To uninstall, use **Settings → Apps → Installed apps** in Windows.
 
 ## Build the current version
 
-Requirements: JUCE 8 and Visual Studio 2022 with the C++ desktop workload (MSVC v143). Python 3 is only needed to regenerate or validate the factory preset catalog.
+Requirements: JUCE 8, Windows: Visual Studio 2022 with the C++ desktop workload (MSVC v143) or macOS: Xcode 14 or newer. Python 3 is only needed to regenerate or validate the factory preset catalog.
 
 ```powershell
 git clone https://github.com/improvoid/EchoMatrix.git
@@ -67,13 +86,25 @@ EchoMatrix\Builds\VisualStudio2019\x64\Release\VST3\echomatrix.vst3
 EchoMatrix\Builds\VisualStudio2019\x64\Release\Standalone Plugin\echomatrix.exe
 ```
 
-> **Downloads:** the Windows installer link is the current 2.0 package, rebuilt on 2026-12-08. The 2021 section below is retained for context; its macOS packages have not been rebuilt for 2.0.
+On macOS, put a JUCE 8.0.0 checkout at `./JUCE` and build the generated Xcode project:
+
+```bash
+git clone --depth 1 --branch 8.0.0 https://github.com/juce-framework/JUCE.git JUCE
+xcodebuild -project EchoMatrix/Builds/MacOSX/echomatrix.xcodeproj \
+  -target "echomatrix - All" -configuration Release \
+  ARCHS="x86_64 arm64" ONLY_ACTIVE_ARCH=NO \
+  CODE_SIGN_IDENTITY="-" build
+```
+
+Products: `EchoMatrix/Builds/MacOSX/build/Release/echomatrix.vst3` and `echomatrix.component`.
+
+> **Downloads:** both installers are current 2.0 packages — Windows rebuilt 2026-12-08, macOS rebuilt 2026-12-11. The 2021 section below is retained for context; its macOS links point at the archived 2021 builds.
 
 ---
 
 # Original EchoMatrix information (2021)
 
-> The following material documents the original 2021 release and is retained for reference. The Windows download links point to the current 2.0 installer; the macOS packages are still the 2021 builds.
+> The following material documents the original 2021 release and is retained for reference. The download links point to the current 2.0 packages above; the 2021 macOS archives are kept below for historical interest.
 
 ## Welcome to the ImprovOid GitHub
 
@@ -100,19 +131,22 @@ I have also discovered that a number of Win 10 PCs may need to install the VC re
 
 [Download Link for vc_redistx64.exe](https://aka.ms/vs/16/release/vc_redist.x64.exe)
 
-macOS Install Pkg (2021 build; not yet updated for 2.0):
- * Installs VST3 to \Library\Audio\Plug-Ins\VST3.
- * Installs AU to \Library\Audio\Plug-Ins\Components.
+macOS install package (2.0 build, rebuilt 2026-12-11):
+ * Installs VST3 to /Library/Audio/Plug-Ins/VST3.
+ * Installs AU to /Library/Audio/Plug-Ins/Components.
+ * Requires an administrator password; the bundles are universal (Intel and Apple Silicon).
 
-[EchoMatrixMacOS Package (2021 build)](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixMacOS.pkg)
+[EchoMatrixMacOS Package (2.0 build)](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixMacOS2.pkg)
 
 If you can't get the Pkg to work there is a Zip with the VST3 and AU that would need to manually be put in the correct directories.
 
-[EchomatrixMacOS Zip (2021 build)](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixMacOS.zip)
+[EchoMatrixMacOS Zip (2.0 build)](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixMacOS2.zip)
 
 There is also a .dmg (drive image) with both of the files in it. Just copy to the correct location.
 
-[A MacOS Drive Image (dmg, 2021 build)](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixPkg.dmg)
+[EchoMatrix macOS Drive Image (dmg, 2.0 build)](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixMacOS2.dmg)
+
+The original 2021 macOS archives are still available: [pkg](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixMacOS.pkg), [zip](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixMacOS.zip), [dmg](https://github.com/improvoid/EchoMatrix/raw/main/EchoMatrix/Install/MacOS/EchoMatrixPkg.dmg).
 
 
 ## Faust and EchoMatrix
